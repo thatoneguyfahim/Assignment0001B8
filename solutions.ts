@@ -33,7 +33,7 @@ function processInput(value: string | number | boolean): string | number {
 function formatCoordinate(coordinate: readonly [number, number, string]): string {
     const [latitude, longitude, locationName] = coordinate;
 
-    return `Location: ${locationName}(${latitude}, ${longitude})`;
+    return `"Location: ${locationName} (${latitude}, ${longitude})"`;
 }
 
 // problem 4
@@ -86,7 +86,7 @@ class Employee {
     }
 
     getDetails(): string {
-        return `Employee: ${this.name},Base Salary: ${this.baseSalary}`;
+        return `"Employee: ${this.name}, Base Salary: ${this.baseSalary}"`;
     }
 }
 
@@ -99,7 +99,7 @@ class Manager extends Employee {
     }
 
     getRoleInfo(): string {
-        return `Manager of ${this.department}: ${this.name}`;
+        return `"Manager of ${this.department}: ${this.name}"`;
     }
 }
 
@@ -109,7 +109,7 @@ function validateAgeAsync(age: number): Promise<string> {
     return new Promise((resolve, reject) => {
         if (age >= 18) {
             setTimeout(() => {
-                resolve("Access Granted!!");
+                resolve('"Access Granted"');
             }, 1000);
         }
         else {
